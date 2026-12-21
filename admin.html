@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GramDrain | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-header {
+            background: #145c3b;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .admin-container {
+            padding: 35px 6%;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #176b45;
+            font-size: 30px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .admin-table th {
+            background: #145c3b;
+            color: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .status-select {
+            min-width: 130px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            background: white;
+        }
+
+        @media(max-width: 768px) {
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 450px) {
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="admin-header">
+        <h1>🌿 GramDrain Admin</h1>
+        <p>Rural Drainage Management Dashboard</p>
+
+        <button id="logoutBtn" style="margin-top:15px;">
+            Logout
+        </button>
+    </header>
+
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#complaints">Complaints</a>
+        <a href="admin.html">Admin Dashboard</a>
+    </nav>
+
+    <main class="admin-container" id="dashboard">
+
+        <h2>Admin Dashboard</h2>
+        <p>Monitor and manage drainage complaints.</p>
+
+        <div class="admin-stats">
+
+            <div class="stat-card">
+                <h3 id="totalCount">0</h3>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="pendingCount">0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="progressCount">0</h3>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="resolvedCount">0</h3>
+                <p>Resolved</p>
+            </div>
+
+        </div>
+
+        <section id="complaints">
+
+            <h2>All Complaints</h2>
+
+            <button onclick="loadComplaints()">
+                Refresh Complaints
+            </button>
+
+            <div class="table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>Complaint ID</th>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Problem</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="complaintTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>🌿 GramDrain</h3>
+        <p>Admin Dashboard | 2026</p>
+    </footer>
+
+    <script type="module" src="admin.js"></script>
+
+
+</body>
+
+</html>

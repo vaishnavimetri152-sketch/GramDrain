@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GramDrain | Rural Drainage Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <h1>🌿 GramDrain</h1>
+            <p>Smart Rural Drainage Management System</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#report">Report Problem</a>
+        <a href="#track">Track Complaint</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html">Admin Dashboard</a>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero">
+
+        <h2>Clean Villages, Healthy Lives</h2>
+
+        <p>
+            A smart digital platform to report and manage
+            rural drainage problems.
+        </p>
+
+        <a href="#report" class="btn">
+            Report a Problem
+        </a>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+
+        <h2>About GramDrain</h2>
+
+        <p>
+            GramDrain is a rural drainage management system
+            designed to help villagers report drainage issues
+            and help Panchayat authorities manage complaints
+            efficiently.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <h3>📢 Easy Reporting</h3>
+                <p>Report drainage problems easily.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📍 Location Details</h3>
+                <p>Provide the location of the problem.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📋 Complaint Tracking</h3>
+                <p>Track your complaint using its ID.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REPORT COMPLAINT SECTION -->
+    <section id="report">
+
+        <h2>Report Drainage Problem</h2>
+
+        <p>
+            Fill in the details below to register your complaint.
+        </p>
+
+        <form id="complaintForm">
+
+            <label for="name">Your Name</label>
+
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="location">Village / Location</label>
+
+            <input type="text" id="location" placeholder="Enter village or location" required>
+
+            <label for="problem">Select Problem</label>
+
+            <select id="problem" required>
+
+                <option value="">Select a problem</option>
+
+                <option value="Blocked Drainage">
+                    Blocked Drainage
+                </option>
+
+                <option value="Overflowing Drainage">
+                    Overflowing Drainage
+                </option>
+
+                <option value="Water Stagnation">
+                    Water Stagnation
+                </option>
+
+                <option value="Garbage in Drainage">
+                    Garbage in Drainage
+                </option>
+
+                <option value="Damaged Drainage">
+                    Damaged Drainage
+                </option>
+
+            </select>
+
+            <label for="description">Problem Description</label>
+
+            <textarea id="description" placeholder="Describe your drainage problem" rows="5" required></textarea>
+
+            <button type="submit">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <!-- COMPLAINT SUCCESS MESSAGE -->
+        <div id="message" aria-live="polite"></div>
+
+    </section>
+
+    <!-- TRACK COMPLAINT SECTION -->
+    <section id="track">
+
+        <h2>Track Your Complaint</h2>
+
+        <p>
+            Enter your Complaint ID to check the status.
+        </p>
+
+        <div class="tracking-box">
+
+            <input type="text" id="trackId" placeholder="Enter Complaint ID">
+
+            <button type="button" onclick="trackComplaint()">
+                Track Complaint
+            </button>
+
+        </div>
+
+        <p id="trackResult" aria-live="polite"></p>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            GramDrain - Rural Drainage Management Support
+        </p>
+
+        <p>
+            Working together for clean and healthy villages.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>🌿 GramDrain</h3>
+
+        <p>
+            Clean Villages, Healthy Lives.
+        </p>
+
+        <p>
+            © 2026 GramDrain. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT CONNECTION -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
