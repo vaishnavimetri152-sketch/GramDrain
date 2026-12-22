@@ -1,4 +1,4 @@
-/* GENERAL SETTINGS */
+/* GRAMDRAIN - RESPONSIVE DESIGN */
 
 * {
     margin: 0;
@@ -17,7 +17,7 @@ body {
 /* HEADER */
 
 header {
-    background: #145c3b;
+    background: linear-gradient(120deg, #10452e, #218653);
     color: white;
     padding: 25px 8%;
 }
@@ -35,13 +35,14 @@ header {
 /* NAVIGATION */
 
 nav {
-    background: #ffffff;
-    padding: 18px;
+    background: white;
+    padding: 16px 12px;
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 30px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    gap: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -58,13 +59,11 @@ nav a:hover {
     color: #e6a23c;
 }
 
-/* HOME PAGE */
+/* HERO */
 
 .hero {
     min-height: 430px;
-    background: linear-gradient(120deg,
-            #145c3b,
-            #31865b);
+    background: linear-gradient(120deg, #145c3b, #31865b);
     color: white;
     text-align: center;
     padding: 120px 20px;
@@ -92,11 +91,11 @@ nav a:hover {
 }
 
 .btn:hover {
-    background: #ffffff;
+    background: white;
     transform: translateY(-3px);
 }
 
-/* COMMON SECTIONS */
+/* SECTIONS */
 
 section {
     padding: 70px 8%;
@@ -132,7 +131,8 @@ section>p {
 }
 
 .feature-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.12);
 }
 
 .feature-card h3 {
@@ -140,7 +140,7 @@ section>p {
     margin-bottom: 12px;
 }
 
-/* REPORT FORM */
+/* FORMS */
 
 #report {
     background: #eaf4ed;
@@ -148,6 +148,7 @@ section>p {
 
 form {
     max-width: 550px;
+    width: 100%;
     margin: 30px auto;
     padding: 35px;
     background: white;
@@ -172,7 +173,7 @@ textarea {
     margin-bottom: 12px;
     border: 1px solid #d2ded5;
     border-radius: 7px;
-    font-size: 15px;
+    font-size: 16px;
     outline: none;
 }
 
@@ -205,9 +206,10 @@ button:hover {
     background: #104d32;
 }
 
-/* SUCCESS MESSAGE */
+/* MESSAGES */
 
-#message {
+#message,
+#trackResult {
     max-width: 550px;
     margin: 20px auto;
     padding: 15px;
@@ -216,15 +218,11 @@ button:hover {
     overflow-wrap: anywhere;
 }
 
-#message h2 {
-    color: #176b45;
-    margin: 10px;
-}
-
-/* TRACKING SECTION */
+/* TRACKING */
 
 .tracking-box {
     max-width: 550px;
+    width: 100%;
     margin: 25px auto;
     display: flex;
     gap: 10px;
@@ -235,16 +233,10 @@ button:hover {
     min-width: 0;
 }
 
-#trackResult {
-    margin-top: 20px;
-    color: #145c3b;
-    overflow-wrap: anywhere;
-}
-
 /* CONTACT */
 
 #contact {
-    background: #ffffff;
+    background: white;
 }
 
 /* FOOTER */
@@ -261,12 +253,27 @@ footer h3 {
     margin-bottom: 10px;
 }
 
-/* MOBILE RESPONSIVE DESIGN */
+/* TABLE RESPONSIVENESS */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
 
 @media (max-width: 768px) {
 
+    header {
+        padding: 20px 5%;
+        text-align: center;
+    }
+
+    .logo h1 {
+        font-size: 27px;
+    }
+
     nav {
-        gap: 15px;
+        gap: 12px 18px;
+        padding: 14px 8px;
     }
 
     nav a {
@@ -274,19 +281,29 @@ footer h3 {
     }
 
     .hero {
-        padding: 85px 20px;
+        min-height: auto;
+        padding: 80px 18px;
     }
 
     .hero h2 {
         font-size: 30px;
     }
 
+    .hero p {
+        font-size: 16px;
+    }
+
     .features {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     section {
-        padding: 50px 5%;
+        padding: 45px 5%;
+    }
+
+    section h2 {
+        font-size: 26px;
     }
 
     form {
@@ -299,5 +316,30 @@ footer h3 {
 
     .tracking-box button {
         width: 100%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    form {
+        padding: 16px;
     }
 }
